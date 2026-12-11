@@ -1,0 +1,31 @@
+{
+  "name": "print-deck",
+  "productName": "Print Desk",
+  "version": "1.0.0",
+  "description": "All-in-one printing workstation: print PDF, Word and pictures, edit documents, PDF tools and a calculator.",
+  "author": "LightningBlade",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.lightningblade.printdeck",
+    "productName": "Print Desk",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "index.html", "package.json"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": true, "perMachine": false, "runAfterFinish": true },
+    "publish": [
+      { "provider": "github", "owner": "LightningBlade", "repo": "Print-Deck", "releaseType": "release" }
+    ]
+  }
+}
